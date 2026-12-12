@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-190629-2F70-GhzPhaseStateWignerDistanceParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 2$ and every real phase $0\\le\\phi<2\\pi$, consider the Greenberger–Horne–Zeilinger phase state\n$$\n|\\Phi_\\phi^{(n)}\\rangle=\\frac{|0\\rangle^{\\otimes n}+e^{i\\phi}|1\\rangle^{\\otimes n}}{\\sqrt 2},\n\\qquad\n\\rho_\\phi^{(n)}=|\\Phi_\\phi^{(n)}\\rangle\\langle\\Phi_\\phi^{(n)}|.\n$$\nDoes the Wigner distance in the Wootters product frame satisfy the formula in Conjecture 8.7?\n$$\nC(\\rho_\\phi^{(n)})=\n\\begin{cases}\n|\\sin\\phi|+|\\cos\\phi|-1,& n\\text{ odd},\\\\\n2\\bigl(|\\sin\\phi|+|\\cos\\phi|-1\\bigr),& n\\text{ even}.\n\\end{cases}\n$$",
+          "title": "Wigner distance parity formula for Greenberger–Horne–Zeilinger phase states",
+          "value": "The conjecture tests how the Wootters product frame resolves the coherence of an entangled phase family as the number of qubits grows."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$ 和每个实相位 $0\\le\\phi<2\\pi$，取 Greenberger–Horne–Zeilinger 相位态\n$$\n|\\Phi_\\phi^{(n)}\\rangle=\\frac{|0\\rangle^{\\otimes n}+e^{i\\phi}|1\\rangle^{\\otimes n}}{\\sqrt 2},\n\\qquad\n\\rho_\\phi^{(n)}=|\\Phi_\\phi^{(n)}\\rangle\\langle\\Phi_\\phi^{(n)}|.\n$$\n在 Wootters 乘积框架中，Wigner 距离是否满足猜想 8.7 中的公式？\n$$\nC(\\rho_\\phi^{(n)})=\n\\begin{cases}\n|\\sin\\phi|+|\\cos\\phi|-1,& n\\text{ 为奇数},\\\\\n2\\bigl(|\\sin\\phi|+|\\cos\\phi|-1\\bigr),& n\\text{ 为偶数}.\n\\end{cases}\n$$",
+          "title": "Greenberger–Horne–Zeilinger 相位态的 Wigner 距离奇偶公式",
+          "value": "猜想考察在量子比特数变化时，Wootters 乘积框架下的距离如何反映该纠缠态族的相干性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Soumyojyoti Dutta",
+          "Tushar"
+        ],
+        "locator": "Printed p. 14, Conjecture 8.7, Eq. (48), with the phase family on p. 13, Eq. (42), and the restatement on p. 15, Section 8.4(vi).",
+        "path": "README.md",
+        "prior_credit": "Dutta and Tushar give the phase-point matrix element in Proposition 8.4, the smaller exact distance for two and three qubits in Proposition 8.5, and a four-qubit numerical result in Observation 8.6. In the two-qubit family of Definition 6.4, the equally weighted mixture of the two stabilizer states at zero and a quarter turn gives an upper bound at an eighth turn. Equation (27) makes this upper bound strictly smaller than the even branch of Conjecture 8.7.",
+        "revision": "bd8a921880d84a0c61d48c745cbb8744d09a3a0a",
+        "sha256": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69"
+      },
+      "state": "preparing",
+      "target_digest": "99a218421533376a3548a82839b6a02bd725da8929806f393735af97ab97b29e"
+    }
+  }
 }
