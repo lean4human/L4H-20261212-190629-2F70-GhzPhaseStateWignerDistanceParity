@@ -24,6 +24,30 @@
           "value": "猜想考察在量子比特数变化时，Wootters 乘积框架下的距离如何反映该纠缠态族的相干性。"
         }
       },
+      "review": {
+        "boundary_cases": "Phase zero is included and a full turn is excluded. The four stabilizer phases are admitted. Counts two and three exercise both branches, and count two remains subject to the printed even multiplier.",
+        "correspondence": {
+          "conclusion": "The conjectured equality uses the absolute sine plus the absolute cosine minus one for odd counts, and twice that quantity for even counts.",
+          "correspondence": "The pure vector and its projector have the prescribed two amplitudes. The phase-point tensor and the real normalized trace give the reported Wigner functions. The compact convex hull makes the metric infimum equal to the stated minimum.",
+          "definitions": "The binary product frame, trace normalization, pure stabilizer projectors, and the one-norm distance to their Wigner convex hull follow Sections 2.1 and 2.3 and Definition 3.1.",
+          "hypotheses": "The target quantifies over natural counts at least two and real phases from zero inclusive to one full turn exclusive.",
+          "reviewer": "site-review-ZFJtbMJCuFQCegjWGsXul4m6hl4g94Z8z4OyqF1oh7c",
+          "scope": "The parity equality in Equation 48 is the whole frozen target. Section 8.4 repeats that claim and separately asks for an explicit nearest free state for even counts from four onward.",
+          "source_statement": "Conjecture 8.7 on printed page fourteen of the fourth arXiv version states the parity equality for every qubit count from two onward. Equation 42 defines the real phase family."
+        },
+        "dependencies": "The source is Dutta and Tushar's fourth arXiv version. The frozen file imports Mathlib for matrices, unitary groups, reals, convex hulls, and the one-norm metric.",
+        "domains": "The count is a natural number at least two. The phase is real. The matrices use binary computational strings, and the Wigner functions use a binary pair at each of the specified qubits.",
+        "evidence": {
+          "audit_sha256": "f9098e45bdc1e1ddade532ce4a85a75be2e3ef018be3396bec867f04a447506f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2273a13ce715a0e8564aef02a3cd817485e08dcc756876717c192ac69bdff14b"
+        },
+        "nonvacuity": "The two-qubit family contains both the zero-phase stabilizer and the state at an eighth turn. Each admissible count has a nonempty free polytope, for instance from the all-zero computational state.",
+        "preparer": "site-publication-bd8a921880d84a0c61d48c745cbb8744d09a3a0a",
+        "reviewer": "site-review-ZFJtbMJCuFQCegjWGsXul4m6hl4g94Z8z4OyqF1oh7c",
+        "source_sha256": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69",
+        "target_digest": "99a218421533376a3548a82839b6a02bd725da8929806f393735af97ab97b29e"
+      },
       "source": {
         "authors": [
           "Soumyojyoti Dutta",
@@ -35,7 +59,7 @@
         "revision": "bd8a921880d84a0c61d48c745cbb8744d09a3a0a",
         "sha256": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99a218421533376a3548a82839b6a02bd725da8929806f393735af97ab97b29e"
     }
   }
