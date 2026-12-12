@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain contains two and three qubits, includes phase zero, and excludes exactly the upper endpoint of one full turn.",
+      "clause": "qubit-count-and-phase-domain",
+      "conclusion": "The equality applies at each admissible count and phase, with the count selecting its parity branch.",
+      "definitions": "Natural numbers at least two encode the admissible integer qubit counts, and Lean real numbers encode the phase.",
+      "dependencies": "The bounds use natural and real order and the Mathlib real constant for pi. The domain is independent of any distance estimate.",
+      "hypotheses": "The lower count bound and the two phase inequalities are the hypotheses appearing in the frozen proposition.",
+      "nonvacuity": "The count two with phase zero is admissible, and an eighth turn is another phase in the same nonempty interval.",
+      "quantifiers": "Equation 48 quantifies over all qubit counts at least two. Equation 42 defines the family for every real phase in the stated interval.",
+      "scope_and_credit": "Dutta and Tushar specify the count in Conjecture 8.7 and the phase domain in Equation 42.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At phase zero the two amplitudes agree. Quarter-turn stabilizer phases retain their complex amplitudes and remain in the family.",
+      "clause": "ghz-phase-projector",
+      "conclusion": "The matrix argument of the distance is the projector of the normalized coherent superposition in Equation 42.",
+      "definitions": "The two indicator terms select the all-zero and all-one strings. The complex exponential gives the latter the required phase, and the conjugate outer product gives the density matrix.",
+      "dependencies": "The definition uses the binary computational basis, the complex exponential, the real square root of two, and conjugation in the matrix outer product.",
+      "hypotheses": "At an admissible count, the two basis strings are distinct. Real phase ensures the exponential has unit modulus.",
+      "nonvacuity": "The two distinct supported strings give a vector of norm one, so every admissible phase specifies a state.",
+      "quantifiers": "Each admissible qubit count and real phase determines its own vector and associated rank-one state projector.",
+      "scope_and_credit": "Equation 42 of Dutta and Tushar specifies this phase family. Definition 6.4 gives its two-qubit version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the zero pair all signs are positive. At the pair with both coordinates one the X and Z signs are negative and the Y sign is positive.",
+      "clause": "local-wootters-frame",
+      "conclusion": "The expression in GhzPhase.localPoint gives the local matrix of Equation 3 in the standard Pauli convention.",
+      "definitions": "The phase-point matrix has half the identity and Pauli sum. The X sign uses the second coordinate, the Y sign uses their sum, and the Z sign uses the first coordinate.",
+      "dependencies": "The explicit X and Z matrices and the definition of Y as the imaginary unit times XZ implement the standard Pauli matrices.",
+      "hypotheses": "Both coordinates are binary. In the Y sign exponent, integer addition and addition modulo two give the same sign.",
+      "nonvacuity": "The two binary coordinates give four phase points. Each produces a Hermitian matrix of trace one.",
+      "quantifiers": "For every local phase point the first binary coordinate is the position label and the second is the momentum label.",
+      "scope_and_credit": "Dutta and Tushar use this Wootters realization in Section 2.3. Reference ten in the paper credits Wootters for the product construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every phase-point operator for count two is the tensor of two matrices, and the same construction works for all admissible counts.",
+      "clause": "product-frame",
+      "conclusion": "The tensor in GhzPhase.phasePoint is the ordered product of the local matrices in Equation 4.",
+      "definitions": "The phase space is a function from the qubit positions to pairs of bits. The tensor definition multiplies the local matrix entries corresponding to the chosen row and column strings.",
+      "dependencies": "The definition uses the binary computational basis, the binary phase-point labels, the local matrix and multiplication of finitely many complex entries.",
+      "hypotheses": "All phase-point operators in the product are from the same local Wootters frame, with both coordinates binary.",
+      "nonvacuity": "There are four local choices per qubit. Choosing the zero pair everywhere gives one phase point for each admitted count.",
+      "quantifiers": "An n-qubit phase point chooses one ordered binary pair for each factor. The product has exactly one local matrix for each qubit.",
+      "scope_and_credit": "Section 2.3 of Dutta and Tushar specifies this Wootters product construction. Proposition 8.4 computes one matrix element of the resulting tensor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalizing denominator is nonzero for every count and is four at count two. The trace formula applies to the four stabilizer phases as well.",
+      "clause": "normalized-wigner-trace",
+      "conclusion": "The real-part projection preserves the trace in Equation 4 and returns the real Wigner coordinate with the specified normalization.",
+      "definitions": "GhzPhase.wigner takes the real part of the trace of the product of the state and phase-point operator and divides by two raised to the qubit count.",
+      "dependencies": "The transform uses the matrix trace, real-part projection, and the previously defined product phase-point matrix.",
+      "hypotheses": "The state matrices of the phase family and the pure stabilizer vertices are Hermitian, and each phase-point operator is Hermitian. The trace of their product is real.",
+      "nonvacuity": "For each admitted count the finite phase space is nonempty, and the Wigner computation supplies a value at each point.",
+      "quantifiers": "The Wigner transform assigns a real value to every phase-space point for each density matrix in the comparison.",
+      "scope_and_credit": "Dutta and Tushar state this normalization in Equation 4, and Equation 27 gives a two-qubit table for the same phase family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed space also contains the zero vector as the zero multiple, and the normalization prevents a zero generator. A subgroup containing minus the identity cannot meet these conditions.",
+      "clause": "pure-stabilizer-projectors",
+      "conclusion": "Taking the outer product of the unit generator with its complex conjugate gives the unique rank-one orthogonal projector for that eigenspace.",
+      "definitions": "Pauli-group membership allows all tensor strings and the four overall phases. A subgroup of unitary matrices with this membership and pairwise commutation is an abelian Pauli subgroup.",
+      "dependencies": "The definition uses the signed Pauli tensor set, matrix unitaries, subgroup cardinality, fixed vectors, and the normalized conjugate outer product.",
+      "hypotheses": "The group has order two to the qubit count. The unit vector spans the common fixed space by the equivalence between the fixed-vector predicate and being its complex scalar multiple.",
+      "nonvacuity": "The diagonal subgroup generated by the single-site Z matrices fixes the all-zero string and gives a stabilizer projector at each admitted count.",
+      "quantifiers": "For each qubit count, the stabilizer set ranges over the projectors from every Pauli subgroup meeting the stated order and common eigenspace conditions.",
+      "scope_and_credit": "Section 2.1 of Dutta and Tushar gives this pure stabilizer definition, and Sections 2.4 and 3.1 use all those vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pure stabilizer state's Wigner function belongs to the hull and has distance zero there, including the four stabilizer phases of the family.",
+      "clause": "wigner-convex-hull-distance",
+      "conclusion": "The one-norm sums the absolute pointwise differences. The convex hull of the finite nonempty image is compact, so the infimum distance equals the attained minimum in Definition 3.1.",
+      "definitions": "The inner image applies the Wigner transform to the pure projectors. The convex hull permits their mixtures, and the outer WithLp image equips the real functions with the one norm.",
+      "dependencies": "The construction depends on the normalized Wigner transform, the real convex hull, the finite phase grid, and the WithLp one-norm metric.",
+      "hypotheses": "There are finitely many Pauli matrices and hence finitely many subgroups and corresponding projectors. At least the all-zero computational basis projector is present.",
+      "nonvacuity": "The finite nonempty stabilizer image gives a compact, nonempty set of competitors for every admitted count.",
+      "quantifiers": "For each input state the distance ranges over the convex hull of the Wigner functions of every pure stabilizer projector at the same count.",
+      "scope_and_credit": "Sections 2.4 and 3.1 and Definition 3.1 of Dutta and Tushar specify the free Wigner polytope and its distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count two goes to the even branch and count three goes to the odd branch. The right-hand side vanishes at all four stabilizer phases.",
+      "clause": "odd-and-even-equalities",
+      "conclusion": "The odd branch has coefficient one and the even branch has coefficient two, exactly as printed in Equation 48. Lean freezes the positive equality.",
+      "definitions": "GhzPhase.excess is the sum of the absolute sine and cosine minus one. The right-hand side doubles this quantity exactly when the natural count is even.",
+      "dependencies": "The equality uses the defined state and Wigner distance, real trigonometric functions and absolute values, and natural-number parity.",
+      "hypotheses": "The sole restrictions are the qubit count and phase interval. Stabilizer phases remain admissible, and the even branch includes count two.",
+      "nonvacuity": "Count two and an eighth-turn phase give an admissible test with positive excess, so the factor in the even branch has mathematical effect.",
+      "quantifiers": "Both equalities quantify over all admitted phases at every count at least two, with the remainder upon division by two selecting the branch.",
+      "scope_and_credit": "Dutta and Tushar state the equality in Conjecture 8.7 and repeat it in item six of Section 8.4. The nearest free state construction asked for there is a separate clause of that item.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2273a13ce715a0e8564aef02a3cd817485e08dcc756876717c192ac69bdff14b",
+  "repository": "lean4human/L4H-20261212-190629-2F70-GhzPhaseStateWignerDistanceParity",
+  "reviewer_operation": "site-review-ZFJtbMJCuFQCegjWGsXul4m6hl4g94Z8z4OyqF1oh7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation 42 supplies the normalized two-amplitude vector and full phase interval. Sections 2.1, 2.3 and 3.1 and Definition 3.1 supply the stabilizer group, the Wootters tensor frame, the Wigner trace normalization and the minimum one-norm distance. Equation 48 supplies both branches for every count from two onward, including the two-qubit case that conflicts with the paper's Equation 46. Section 8.4 repeats the equality and adds an independently worded nearest-free-state construction, which has its own source coordinate. The frozen target expresses the full equality as printed.",
+  "source_digest": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69",
+  "target_id": "proposition"
+}

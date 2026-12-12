@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 2$ and every real phase $0\\le\\phi<2\\pi$, consider the Greenberger–Horne–Zeilinger phase state",
+      "id": "qubit-count-and-phase-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (φ : ℝ), 0 ≤ φ → φ < 2 * Real.pi →\n    GhzPhase.distance (GhzPhase.state n φ) =\n      if n % 2 = 0 then 2 * GhzPhase.excess φ else GhzPhase.excess φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 2$ and every real phase $0\\le\\phi<2\\pi$, consider the Greenberger–Horne–Zeilinger phase state\n$$\n|\\Phi_\\phi^{(n)}\\rangle=\\frac{|0\\rangle^{\\otimes n}+e^{i\\phi}|1\\rangle^{\\otimes n}}{\\sqrt 2},\n\\qquad\n\\rho_\\phi^{(n)}=|\\Phi_\\phi^{(n)}\\rangle\\langle\\Phi_\\phi^{(n)}|.\n$$",
+      "id": "ghz-phase-projector",
+      "lean_fragment": "noncomputable def GhzPhase.vector {n : ℕ} (φ : ℝ) (x : GhzPhase.Basis n) : ℂ :=\n  ((if x = (fun _ => 0) then 1 else 0) +\n    (if x = (fun _ => 1) then Complex.exp (Complex.I * (φ : ℂ)) else 0)) /\n      (↑(Real.sqrt 2) : ℂ)\n\nnoncomputable def GhzPhase.state (n : ℕ) (φ : ℝ) : GhzPhase.Operator n :=\n  Matrix.vecMulVec (GhzPhase.vector (n := n) φ) (star (GhzPhase.vector (n := n) φ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a one-qubit phase point $(q,p)\\in\\mathbb F_2^2$, take the phase-point operator\n$$\nA_{q,p}=\\tfrac12\\bigl(I+(-1)^pX+(-1)^{q+p}Y+(-1)^qZ\\bigr).\n$$\nHere $X,Y,Z$ are the standard Pauli matrices. For $\\alpha=((q_1,p_1),\\ldots,(q_n,p_n))$, set",
+      "id": "local-wootters-frame",
+      "lean_fragment": "noncomputable def GhzPhase.localPoint (a : Fin 2 × Fin 2) : GhzPhase.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • GhzPhase.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • GhzPhase.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • GhzPhase.pauliMatrix .Z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $X,Y,Z$ are the standard Pauli matrices. For $\\alpha=((q_1,p_1),\\ldots,(q_n,p_n))$, set\n$$\nA_\\alpha=\\bigotimes_{k=1}^n A_{q_k,p_k},\n\\qquad\nW_\\omega(\\alpha)=2^{-n}\\operatorname{Tr}(\\omega A_\\alpha).\n$$",
+      "id": "product-frame",
+      "lean_fragment": "/-- Matrix entries of the tensor product in the computational basis. -/\nnoncomputable def GhzPhase.tensor {n : ℕ}\n    (A : Fin n → GhzPhase.QubitMatrix) : GhzPhase.Operator n :=\n  Matrix.of fun x y => ∏ k, A k (x k) (y k)\n\nnoncomputable def GhzPhase.localPoint (a : Fin 2 × Fin 2) : GhzPhase.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • GhzPhase.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • GhzPhase.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • GhzPhase.pauliMatrix .Z)\n\nnoncomputable def GhzPhase.phasePoint {n : ℕ} (a : GhzPhase.Point n) :\n    GhzPhase.Operator n :=\n  GhzPhase.tensor fun k => GhzPhase.localPoint (a k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA_\\alpha=\\bigotimes_{k=1}^n A_{q_k,p_k},\n\\qquad\nW_\\omega(\\alpha)=2^{-n}\\operatorname{Tr}(\\omega A_\\alpha).\n$$",
+      "id": "normalized-wigner-trace",
+      "lean_fragment": "noncomputable def GhzPhase.wigner {n : ℕ} (ρ : GhzPhase.Operator n)\n    (a : GhzPhase.Point n) : ℝ :=\n  (ρ * GhzPhase.phasePoint a).trace.re / (2 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $n$-qubit Pauli group consists of tensor products of $I,X,Y,Z$ with overall phases in $\\{1,-1,i,-i\\}$. The set $\\operatorname{Stab}_n$ consists of rank-one orthogonal projectors onto the one-dimensional common $+1$ eigenspaces of its abelian subgroups of order $2^n$. The distance uses the convex hull of all these pure stabilizer Wigner functions.",
+      "id": "pure-stabilizer-projectors",
+      "lean_fragment": "def GhzPhase.pauliGroup (n : ℕ) : Set (GhzPhase.Operator n) :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p : Fin n → GhzPhase.Pauli,\n    P = c • GhzPhase.tensor (fun k => GhzPhase.pauliMatrix (p k))}\n\n/-- The pure stabilizer projectors from the common +1 eigenspaces. -/\ndef GhzPhase.stabilizers (n : ℕ) : Set (GhzPhase.Operator n) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup (GhzPhase.Basis n) ℂ))\n      (ψ : GhzPhase.Basis n → ℂ),\n    (∀ g : S, (g.val.val : GhzPhase.Operator n) ∈ GhzPhase.pauliGroup n) ∧\n    Nat.card S = 2 ^ n ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ x, ‖ψ x‖ ^ 2) = 1 ∧\n    (∀ v : GhzPhase.Basis n → ℂ,\n      (∀ g : S, Matrix.mulVec (g.val.val : GhzPhase.Operator n) v = v) ↔\n        ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $n$-qubit Pauli group consists of tensor products of $I,X,Y,Z$ with overall phases in $\\{1,-1,i,-i\\}$. The set $\\operatorname{Stab}_n$ consists of rank-one orthogonal projectors onto the one-dimensional common $+1$ eigenspaces of its abelian subgroups of order $2^n$. The distance uses the convex hull of all these pure stabilizer Wigner functions.\n$$\nC(\\omega)=\\min_{f\\in\\operatorname{conv}\\{W_\\tau:\\ \\tau\\in\\operatorname{Stab}_n\\}}\n\\sum_{\\alpha}|W_\\omega(\\alpha)-f(\\alpha)|.\n$$",
+      "id": "wigner-convex-hull-distance",
+      "lean_fragment": "noncomputable def GhzPhase.wigner {n : ℕ} (ρ : GhzPhase.Operator n)\n    (a : GhzPhase.Point n) : ℝ :=\n  (ρ * GhzPhase.phasePoint a).trace.re / (2 : ℝ) ^ n\n\nnoncomputable def GhzPhase.distance {n : ℕ} (ρ : GhzPhase.Operator n) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (GhzPhase.wigner ρ))\n    (WithLp.toLp 1 '' convexHull ℝ (GhzPhase.wigner '' GhzPhase.stabilizers n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the Wigner distance in the Wootters product frame satisfy the formula in Conjecture 8.7?\n$$\nC(\\rho_\\phi^{(n)})=\n\\begin{cases}\n|\\sin\\phi|+|\\cos\\phi|-1,& n\\text{ odd},\\\\\n2\\bigl(|\\sin\\phi|+|\\cos\\phi|-1\\bigr),& n\\text{ even}.\n\\end{cases}\n$$",
+      "id": "odd-and-even-equalities",
+      "lean_fragment": "noncomputable def GhzPhase.excess (φ : ℝ) : ℝ :=\n  |Real.sin φ| + |Real.cos φ| - 1\n\n/-- Conjecture 8.7 as printed, with the phase domain of Eq. (42). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (φ : ℝ), 0 ≤ φ → φ < 2 * Real.pi →\n    GhzPhase.distance (GhzPhase.state n φ) =\n      if n % 2 = 0 then 2 * GhzPhase.excess φ else GhzPhase.excess φ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bd8a921880d84a0c61d48c745cbb8744d09a3a0a",
+  "reading": {
+    "en": {
+      "contribution": "This entry gives the full real phase interval and freezes the printed equality for odd and even qubit counts. It specifies the phase point operators, all pure stabilizer projectors, and the distance to their convex hull in Wigner coordinates.",
+      "credit": "Soumyojyoti Dutta and Tushar proposed the parity formula. Their two qubit Wigner table supplies a counterexample when the zero phase and quarter turn stabilizer states are mixed equally and compared with the state at one eighth of a turn. The paper also reports a four qubit numerical result. The product frame follows William K. Wootters.",
+      "motivation": "The conjecture asks how the distance from an entangled phase state to the stabilizer Wigner polytope scales with the number of qubits in a fixed Wootters product frame.",
+      "statement": "For every integer $n\\ge 2$ and every real phase $0\\le\\phi<2\\pi$, consider the Greenberger–Horne–Zeilinger phase state\n$$\n|\\Phi_\\phi^{(n)}\\rangle=\\frac{|0\\rangle^{\\otimes n}+e^{i\\phi}|1\\rangle^{\\otimes n}}{\\sqrt 2},\n\\qquad\n\\rho_\\phi^{(n)}=|\\Phi_\\phi^{(n)}\\rangle\\langle\\Phi_\\phi^{(n)}|.\n$$\nDoes the Wigner distance in the Wootters product frame satisfy the formula in Conjecture 8.7?\n$$\nC(\\rho_\\phi^{(n)})=\n\\begin{cases}\n|\\sin\\phi|+|\\cos\\phi|-1,& n\\text{ odd},\\\\\n2\\bigl(|\\sin\\phi|+|\\cos\\phi|-1\\bigr),& n\\text{ even}.\n\\end{cases}\n$$",
+      "title": "Wigner distance parity formula for Greenberger–Horne–Zeilinger phase states"
+    },
+    "zh": {
+      "contribution": "本条目冻结原刊的奇偶等式和完整实相位区间，并明确相点算子、全部纯稳定子投影和到其 Wigner 函数凸包的距离。",
+      "credit": "奇偶猜想由 Soumyojyoti Dutta 与 Tushar 提出。两位作者给出的双量子比特 Wigner 表可用于构造反例。将零相位和四分之一周相位的稳定子态等权混合，与八分之一周相位的态比较即可。论文还报告了四量子比特的数值结果。乘积框架沿用 William K. Wootters 的构造。",
+      "motivation": "这个猜想考察在固定的 Wootters 乘积框架中，纠缠相位态到稳定子 Wigner 多胞体的距离如何随量子比特数变化。",
+      "statement": "对每个整数 $n\\ge 2$ 和每个实相位 $0\\le\\phi<2\\pi$，取 Greenberger–Horne–Zeilinger 相位态\n$$\n|\\Phi_\\phi^{(n)}\\rangle=\\frac{|0\\rangle^{\\otimes n}+e^{i\\phi}|1\\rangle^{\\otimes n}}{\\sqrt 2},\n\\qquad\n\\rho_\\phi^{(n)}=|\\Phi_\\phi^{(n)}\\rangle\\langle\\Phi_\\phi^{(n)}|.\n$$\n在 Wootters 乘积框架中，Wigner 距离是否满足猜想 8.7 中的公式？\n$$\nC(\\rho_\\phi^{(n)})=\n\\begin{cases}\n|\\sin\\phi|+|\\cos\\phi|-1,& n\\text{ 为奇数},\\\\\n2\\bigl(|\\sin\\phi|+|\\cos\\phi|-1\\bigr),& n\\text{ 为偶数}.\n\\end{cases}\n$$",
+      "title": "Greenberger–Horne–Zeilinger 相位态的 Wigner 距离奇偶公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-190629-2F70-GhzPhaseStateWignerDistanceParity",
+  "review_scope": {
+    "boundary_cases": "Phase zero is included and a full turn is excluded. The four stabilizer phases are admitted. Counts two and three exercise both branches, and count two remains subject to the printed even multiplier.",
+    "correspondence": {
+      "conclusion": "The conjectured equality uses the absolute sine plus the absolute cosine minus one for odd counts, and twice that quantity for even counts.",
+      "correspondence": "The pure vector and its projector have the prescribed two amplitudes. The phase-point tensor and the real normalized trace give the reported Wigner functions. The compact convex hull makes the metric infimum equal to the stated minimum.",
+      "definitions": "The binary product frame, trace normalization, pure stabilizer projectors, and the one-norm distance to their Wigner convex hull follow Sections 2.1 and 2.3 and Definition 3.1.",
+      "hypotheses": "The target quantifies over natural counts at least two and real phases from zero inclusive to one full turn exclusive.",
+      "reviewer": "site-review-ZFJtbMJCuFQCegjWGsXul4m6hl4g94Z8z4OyqF1oh7c",
+      "scope": "The parity equality in Equation 48 is the whole frozen target. Section 8.4 repeats that claim and separately asks for an explicit nearest free state for even counts from four onward.",
+      "source_statement": "Conjecture 8.7 on printed page fourteen of the fourth arXiv version states the parity equality for every qubit count from two onward. Equation 42 defines the real phase family."
+    },
+    "dependencies": "The source is Dutta and Tushar's fourth arXiv version. The frozen file imports Mathlib for matrices, unitary groups, reals, convex hulls, and the one-norm metric.",
+    "domains": "The count is a natural number at least two. The phase is real. The matrices use binary computational strings, and the Wigner functions use a binary pair at each of the specified qubits.",
+    "nonvacuity": "The two-qubit family contains both the zero-phase stabilizer and the state at an eighth turn. Each admissible count has a nonempty free polytope, for instance from the all-zero computational state.",
+    "preparer": "site-publication-bd8a921880d84a0c61d48c745cbb8744d09a3a0a",
+    "reviewer": "site-review-ZFJtbMJCuFQCegjWGsXul4m6hl4g94Z8z4OyqF1oh7c",
+    "source_sha256": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69",
+    "target_digest": "99a218421533376a3548a82839b6a02bd725da8929806f393735af97ab97b29e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Soumyojyoti Dutta",
+      "Tushar"
+    ],
+    "locator": "Printed p. 14, Conjecture 8.7, Eq. (48), with the phase family on p. 13, Eq. (42), and the restatement on p. 15, Section 8.4(vi).",
+    "path": "README.md",
+    "prior_credit": "Dutta and Tushar give the phase-point matrix element in Proposition 8.4, the smaller exact distance for two and three qubits in Proposition 8.5, and a four-qubit numerical result in Observation 8.6. In the two-qubit family of Definition 6.4, the equally weighted mixture of the two stabilizer states at zero and a quarter turn gives an upper bound at an eighth turn. Equation (27) makes this upper bound strictly smaller than the even branch of Conjecture 8.7.",
+    "revision": "bd8a921880d84a0c61d48c745cbb8744d09a3a0a",
+    "sha256": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69"
+  },
+  "source_digest": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69",
+  "sources": {
+    "README.md": {
+      "sha256": "8e487fb58cee5f614b16f507435cc91b1c1795c55483fb5ba5d0ba1133e5dd69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev GhzPhase.Basis (n : ℕ) := Fin n → Fin 2\nabbrev GhzPhase.Operator (n : ℕ) := Matrix (GhzPhase.Basis n) (GhzPhase.Basis n) ℂ\nabbrev GhzPhase.Point (n : ℕ) := Fin n → Fin 2 × Fin 2\nabbrev GhzPhase.QubitMatrix := Matrix (Fin 2) (Fin 2) ℂ\n\ninductive GhzPhase.Pauli\n  | I | X | Y | Z\n\ndef GhzPhase.pauliX : GhzPhase.QubitMatrix := !![0, 1; 1, 0]\ndef GhzPhase.pauliZ : GhzPhase.QubitMatrix := !![1, 0; 0, -1]\n\nnoncomputable def GhzPhase.pauliMatrix : GhzPhase.Pauli → GhzPhase.QubitMatrix\n  | .I => 1\n  | .X => GhzPhase.pauliX\n  | .Y => Complex.I • (GhzPhase.pauliX * GhzPhase.pauliZ)\n  | .Z => GhzPhase.pauliZ\n\n/-- Matrix entries of the tensor product in the computational basis. -/\nnoncomputable def GhzPhase.tensor {n : ℕ}\n    (A : Fin n → GhzPhase.QubitMatrix) : GhzPhase.Operator n :=\n  Matrix.of fun x y => ∏ k, A k (x k) (y k)\n\nnoncomputable def GhzPhase.localPoint (a : Fin 2 × Fin 2) : GhzPhase.QubitMatrix :=\n  (1 / 2 : ℂ) • (1 + ((-1 : ℂ) ^ (a.2 : ℕ)) • GhzPhase.pauliMatrix .X +\n    ((-1 : ℂ) ^ ((a.1 : ℕ) + (a.2 : ℕ))) • GhzPhase.pauliMatrix .Y +\n    ((-1 : ℂ) ^ (a.1 : ℕ)) • GhzPhase.pauliMatrix .Z)\n\nnoncomputable def GhzPhase.phasePoint {n : ℕ} (a : GhzPhase.Point n) :\n    GhzPhase.Operator n :=\n  GhzPhase.tensor fun k => GhzPhase.localPoint (a k)\n\ndef GhzPhase.pauliGroup (n : ℕ) : Set (GhzPhase.Operator n) :=\n  {P | ∃ c ∈ ({1, -1, Complex.I, -Complex.I} : Set ℂ), ∃ p : Fin n → GhzPhase.Pauli,\n    P = c • GhzPhase.tensor (fun k => GhzPhase.pauliMatrix (p k))}\n\n/-- The pure stabilizer projectors from the common +1 eigenspaces. -/\ndef GhzPhase.stabilizers (n : ℕ) : Set (GhzPhase.Operator n) :=\n  {ρ | ∃ (S : Subgroup (Matrix.unitaryGroup (GhzPhase.Basis n) ℂ))\n      (ψ : GhzPhase.Basis n → ℂ),\n    (∀ g : S, (g.val.val : GhzPhase.Operator n) ∈ GhzPhase.pauliGroup n) ∧\n    Nat.card S = 2 ^ n ∧\n    (∀ g h : S, g * h = h * g) ∧\n    (∑ x, ‖ψ x‖ ^ 2) = 1 ∧\n    (∀ v : GhzPhase.Basis n → ℂ,\n      (∀ g : S, Matrix.mulVec (g.val.val : GhzPhase.Operator n) v = v) ↔\n        ∃ c : ℂ, v = c • ψ) ∧\n    ρ = Matrix.vecMulVec ψ (star ψ)}\n\nnoncomputable def GhzPhase.wigner {n : ℕ} (ρ : GhzPhase.Operator n)\n    (a : GhzPhase.Point n) : ℝ :=\n  (ρ * GhzPhase.phasePoint a).trace.re / (2 : ℝ) ^ n\n\nnoncomputable def GhzPhase.distance {n : ℕ} (ρ : GhzPhase.Operator n) : ℝ :=\n  Metric.infDist (WithLp.toLp 1 (GhzPhase.wigner ρ))\n    (WithLp.toLp 1 '' convexHull ℝ (GhzPhase.wigner '' GhzPhase.stabilizers n))\n\nnoncomputable def GhzPhase.vector {n : ℕ} (φ : ℝ) (x : GhzPhase.Basis n) : ℂ :=\n  ((if x = (fun _ => 0) then 1 else 0) +\n    (if x = (fun _ => 1) then Complex.exp (Complex.I * (φ : ℂ)) else 0)) /\n      (↑(Real.sqrt 2) : ℂ)\n\nnoncomputable def GhzPhase.state (n : ℕ) (φ : ℝ) : GhzPhase.Operator n :=\n  Matrix.vecMulVec (GhzPhase.vector (n := n) φ) (star (GhzPhase.vector (n := n) φ))\n\nnoncomputable def GhzPhase.excess (φ : ℝ) : ℝ :=\n  |Real.sin φ| + |Real.cos φ| - 1\n\n/-- Conjecture 8.7 as printed, with the phase domain of Eq. (42). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n → ∀ (φ : ℝ), 0 ≤ φ → φ < 2 * Real.pi →\n    GhzPhase.distance (GhzPhase.state n φ) =\n      if n % 2 = 0 then 2 * GhzPhase.excess φ else GhzPhase.excess φ\n",
+    "state": "preparing",
+    "target_digest": "99a218421533376a3548a82839b6a02bd725da8929806f393735af97ab97b29e"
+  },
+  "target_id": "proposition"
+}
